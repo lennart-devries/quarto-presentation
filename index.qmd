@@ -24,7 +24,7 @@ date: today
 {{< fa home-user >}} [{{< var homepage >}}]({{< var homepage >}})<br>
 {{< fa brands mastodon >}} [Mastodon]({{< var mastodon >}})
 {{< fa brands github >}} [GitHub]({{< var github >}})
-{{< fa brands linkedin >}} [LinkedIn]({{< var linked >}})
+{{< fa brands linkedin >}} [LinkedIn]({{< var linkedin >}})
 :::
 
 ::: {.column width="65%"}
@@ -75,7 +75,7 @@ date: today
 {{< fa home-user >}} [{{< var homepage >}}]({{< var homepage >}})<br>
 {{< fa brands mastodon >}} [Mastodon]({{< var mastodon >}})
 {{< fa brands github >}} [GitHub]({{< var github >}})
-{{< fa brands linkedin >}} [LinkedIn]({{< var linked >}})
+{{< fa brands linkedin >}} [LinkedIn]({{< var linkedin >}})
 
 :::
 ::: {.column width="65%"}
