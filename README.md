@@ -13,6 +13,7 @@ Just click the green **Use this template** button to get started.
 
 ### Setup
 
+- [ ] Rename `.Rproj` file
 - [ ] URL in `plausible.html`
 - [ ] `IMAGES_URL` in `Makefile`
 - [ ] `title` in `_variables.yml`
@@ -22,6 +23,7 @@ Just click the green **Use this template** button to get started.
 - [ ] `doi` in `_variables.yml`
 - [ ] `date` in `index.qmd`
 - [ ] information in `README.md`
+- [ ] update badge in `README.md`
 - [ ] verify Quarto version in `.github/workflows/publish.yml`
 
 ## License
