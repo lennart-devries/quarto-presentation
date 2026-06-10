@@ -4,25 +4,36 @@ SHELL := /bin/bash
 IMAGES_URL ?= https://cloud.uni-hamburg.de/s/MsqQbgRkswr2aFj/download
 IMAGES_ARCHIVE ?= images.zip
 IMAGES_DIR ?= images
-QUARTO ?= quarto
+QUARTO_VERSION ?= 1.3.450
+QUARTO_INSTALL_DIR ?= .tools/quarto
+QUARTO_LOCAL_BIN := $(QUARTO_INSTALL_DIR)/bin/quarto
+QUARTO ?= scripts/quarto.sh
 
 .PHONY: help
 help: ## Show available make targets.
-	@awk 'BEGIN {FS = ":.*##"; printf "Available targets:\n"} /^[a-zA-Z_-]+:.*##/ {printf "  %-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@awk 'BEGIN {FS = ":.*##"; printf "Available targets:\n"} /^[a-zA-Z_-]+:.*##/ {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+
+.PHONY: install-quarto
+install-quarto: ## Install the Quarto CLI into .tools/quarto.
+	QUARTO_VERSION=$(QUARTO_VERSION) QUARTO_INSTALL_DIR=$(QUARTO_INSTALL_DIR) scripts/install-quarto.sh
+
+.PHONY: ensure-quarto
+ensure-quarto: ## Verify that the Quarto CLI is available, installing it locally if needed.
+	@$(QUARTO) --version
 
 .PHONY: preview
-preview: ## Preview the presentation locally.
+preview: ensure-quarto ## Preview the presentation locally.
 	$(QUARTO) preview
 
 .PHONY: render
-render: ## Render the presentation to _site/.
+render: ensure-quarto ## Render the presentation to _site/.
 	$(QUARTO) render index.qmd
 
 .PHONY: check
 check: render ## Run the default local project check.
 
 .PHONY: deploy
-deploy: clean-site ## Publish the presentation to GitHub Pages.
+deploy: clean-site ensure-quarto ## Publish the presentation to GitHub Pages.
 	$(QUARTO) publish gh-pages
 
 .PHONY: images
@@ -47,5 +58,9 @@ clean-site: ## Remove generated Quarto output.
 clean-images: ## Remove downloaded image assets.
 	rm -rf $(IMAGES_DIR) $(IMAGES_ARCHIVE)
 
+.PHONY: clean-tools
+clean-tools: ## Remove locally installed development tools.
+	rm -rf .tools
+
 .PHONY: clean
-clean: clean-site ## Remove generated Quarto output, preserving downloaded images.
+clean: clean-site ## Remove generated Quarto output, preserving downloaded images and tools.

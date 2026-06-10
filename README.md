@@ -11,19 +11,22 @@ Click the green **Use this template** button to get started, then update the pre
 
 ## Prerequisites
 
-- [Quarto](https://quarto.org/docs/get-started/) (the GitHub Actions workflow currently installs Quarto 1.3.450)
+- [Quarto](https://quarto.org/docs/get-started/) (run `make install-quarto` to install the workflow-matched CLI locally into `.tools/quarto`)
 - R with the packages restored through [`renv`](https://rstudio.github.io/renv/)
 - `curl` or `wget`, plus `unzip`, to download the external image bundle
 
 ## Quick start
 
 ```bash
-make images   # download the external image assets
-make preview  # start an interactive Quarto preview
-make render   # render the presentation into _site/
+make install-quarto  # install the workflow-matched Quarto CLI locally
+make images           # download the external image assets
+make preview          # start an interactive Quarto preview
+make render           # render the presentation into _site/; bootstraps Quarto if needed
 ```
 
 Run `make help` to see all available project commands.
+
+If Quarto is already installed somewhere else, run commands with `QUARTO_BIN=/path/to/quarto`. If your network requires a mirror, set `QUARTO_DOWNLOAD_URL` before running `make install-quarto`.
 
 ## Template setup checklist
 
@@ -42,7 +45,9 @@ Run `make help` to see all available project commands.
 - `_variables.yml` stores reusable presentation metadata, links, badges, and contact details.
 - `index.qmd` contains the presentation slides.
 - `custom.scss` contains RevealJS theme customizations.
-- `Makefile` provides common local development, rendering, cleanup, and image-download commands.
+- `Makefile` provides common local development, rendering, cleanup, Quarto-install, and image-download commands.
+- `scripts/install-quarto.sh` bootstraps the Quarto CLI version used by the publishing workflow into `.tools/quarto`.
+- `scripts/quarto.sh` runs a system Quarto CLI when available and otherwise installs and uses the local copy.
 
 ## License
 
