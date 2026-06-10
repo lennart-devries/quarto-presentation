@@ -50,7 +50,7 @@ format:
     overview: true
     menu: true
     chalkboard: true
-    mutliplex: false
+    multiplex: false
     code-fold: show
     code-summary: "Show the code"
     code-overflow: wrap
